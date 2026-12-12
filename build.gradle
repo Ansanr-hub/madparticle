@@ -1,0 +1,47 @@
+plugins {
+    id 'fabric-loom' version '1.18.2'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings files('identity-mappings.tiny')
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation files('libs/fabric-api-0.161.0+26.2.jar')
+
+    // 移植期编译依赖：T88 原版是 NeoForge jar，后续会被 Fabric 版实现替换。
+    compileOnly files('libs/t88-26.2-1.jar')
+
+    implementation files('libs/exp4j-0.4.8.jar')
+    include files('libs/exp4j-0.4.8.jar')
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(project.java_version as int)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version as int
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
