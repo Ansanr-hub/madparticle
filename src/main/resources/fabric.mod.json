@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "madparticle",
+  "version": "26.2-2+fabric.1",
+  "name": "Mad Particle (Fabric)",
+  "description": "Fabric port of MadParticle by USS_Shenzhou.",
+  "authors": ["USS_Shenzhou", "Ansanr (Fabric port)"],
+  "contact": {
+    "homepage": "https://github.com/USS-Shenzhou/MadParticle",
+    "sources": "https://github.com/USS-Shenzhou/MadParticle"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "madparticle.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cn.ussshenzhou.madparticle.MadParticleFabric"
+    ],
+    "client": [
+      "cn.ussshenzhou.madparticle.MadParticleFabricClient"
+    ]
+  },
+  "mixins": [
+    "madparticle.mixins.json"
+  ],
+  "accessWidener": "madparticle.accesswidener",
+  "jars": [
+    {
+      "file": "META-INF/jars/mixinextras-fabric-0.5.5.jar"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  }
+}
